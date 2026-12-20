@@ -19,7 +19,7 @@ jobs:
     continue-on-error: true
     strategy:
       matrix:
-        ruby: [ '3.3', '3.4', '4.0' ]        
+        ruby: [ '3.3.8', '4.0.10' ]
     name: Vagrant unit tests on Ruby ${{ matrix.ruby }}
     steps:
       - name: Stubbed for skip

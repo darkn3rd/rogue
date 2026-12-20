@@ -3,6 +3,7 @@ on:
   pull_request:
     branches:
       - main
+      - 'ng-*'
     ignored-paths:
       - 'bin/**'
       - 'lib/**'

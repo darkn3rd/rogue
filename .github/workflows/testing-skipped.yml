@@ -3,6 +3,7 @@ on:
   pull_request:
     branches:
       - main
+      - 'ng-*'
     ignored-paths:
       - 'bin/**'
       - 'lib/**'
@@ -19,7 +20,7 @@ jobs:
     continue-on-error: true
     strategy:
       matrix:
-        ruby: [ '3.1', '3.2', '3.3', '3.4' ]
+        ruby: [ '3.3.8', '4.0.10' ]
     name: Vagrant unit tests on Ruby ${{ matrix.ruby }}
     steps:
       - name: Stubbed for skip

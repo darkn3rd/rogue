@@ -4,6 +4,7 @@
 require File.expand_path("../../base", __FILE__)
 
 require "vagrant/box_metadata"
+require "zlib"
 
 describe Vagrant::BoxMetadata do
   include_context "unit"
@@ -57,6 +58,33 @@ describe Vagrant::BoxMetadata do
     it "raises an exception" do
       expect { subject }.
         to raise_error(Vagrant::Errors::BoxMetadataMalformed)
+    end
+  end
+
+  context "with a file opened in a locale that is not UTF-8" do
+    let(:path) { temporary_file(content).to_s }
+
+    def load_metadata
+      File.open(path, "r", external_encoding: Encoding::US_ASCII) do |f|
+        described_class.new(f)
+      end
+    end
+
+    context "when it is a box and not metadata" do
+      let(:content) { Zlib.gzip("box") }
+
+      it "raises an exception" do
+        expect { load_metadata }.
+          to raise_error(Vagrant::Errors::BoxMetadataMalformed)
+      end
+    end
+
+    context "when the metadata has characters that are not ASCII" do
+      let(:content) { { name: "foo", description: "Caf\u00e9" }.to_json }
+
+      it "reads them as UTF-8" do
+        expect(load_metadata.description).to eq("Caf\u00e9")
+      end
     end
   end
 

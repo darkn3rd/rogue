@@ -24,6 +24,7 @@ Gem::Specification.new do |s|
   s.add_dependency "erubi", "~> 1.13"
   s.add_dependency "hashicorp-checkpoint", "~> 0.1.5"
   s.add_dependency "i18n", "~> 1.12"
+  s.add_dependency "json", "~> 2.19", ">= 2.19.9"
   s.add_dependency "listen", "~> 3.7"
   s.add_dependency "log4r", "~> 1.1.9", "< 1.1.11"
   s.add_dependency "logger", "~> 1.0"

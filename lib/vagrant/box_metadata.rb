@@ -24,8 +24,11 @@ module Vagrant
     # @param [IO] io An IO object to read the metadata from.
     def initialize(io, **_)
       begin
-        @raw = JSON.load(io)
-      rescue JSON::ParserError => e
+        # JSON is always UTF-8, but a file is read in the encoding of the locale
+        content = io.respond_to?(:read) ? io.read : io
+        content = content.dup.force_encoding(Encoding::UTF_8) if content
+        @raw = JSON.load(content)
+      rescue JSON::ParserError, EncodingError => e
         raise Errors::BoxMetadataMalformed,
           error: e.to_s
       end

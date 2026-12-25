@@ -22,6 +22,7 @@ Gem::Specification.new do |s|
   s.add_dependency "csv", "~> 3.3"
   s.add_dependency "ed25519", "~> 1.4"
   s.add_dependency "erubi", "~> 1.13"
+  s.add_dependency "fiddle", "~> 1.1"
   s.add_dependency "hashicorp-checkpoint", "~> 0.1.5"
   s.add_dependency "i18n", "~> 1.12"
   s.add_dependency "json", "~> 2.19", ">= 2.19.9"

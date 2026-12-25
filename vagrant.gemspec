@@ -36,6 +36,7 @@ Gem::Specification.new do |s|
   s.add_dependency "net-scp", "~> 4.0"
   s.add_dependency "ostruct", "~> 0.6"
   s.add_dependency "rb-kqueue", "~> 0.2"
+  s.add_dependency "resolv-replace", "~> 0.1"
   s.add_dependency "rexml", "~> 3.2"
   s.add_dependency "rubyzip", "~> 3.7"
   s.add_dependency "vagrant_cloud", "~> 3.1.2"

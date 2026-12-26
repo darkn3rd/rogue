@@ -174,7 +174,7 @@ module Vagrant
         begin
           require "resolv-replace"
           true
-        rescue
+        rescue LoadError, StandardError
           false
         end
       else

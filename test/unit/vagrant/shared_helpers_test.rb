@@ -176,6 +176,13 @@ describe Vagrant do
       with_temp_env("VAGRANT_ENABLE_RESOLV_REPLACE" => "1"){ subject.enable_resolv_replace }
     end
 
+    it "should return false when resolv-replace is not available" do
+      expect(subject).to receive(:require).with("resolv-replace").and_raise(LoadError)
+      with_temp_env("VAGRANT_ENABLE_RESOLV_REPLACE" => "1") do
+        expect(subject.enable_resolv_replace).to be(false)
+      end
+    end
+
     it "should not require resolv-replace when VAGRANT_DISABLE_RESOLV_REPLACE is set" do
       expect(subject).not_to receive(:require).with("resolv-replace")
       with_temp_env("VAGRANT_ENABLE_RESOLV_REPLACE" => "1", "VAGRANT_DISABLE_RESOLV_REPLACE" => "1") do

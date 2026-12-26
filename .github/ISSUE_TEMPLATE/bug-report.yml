@@ -1,0 +1,76 @@
+name: Bug report
+description: Report an unexpected error, a crash or incorrect behavior.
+labels: ["waiting-intake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is rogue, an unofficial fork of Vagrant. HashiCorp does not support it, so please report its bugs here and not to HashiCorp. If you use HashiCorp's own Vagrant, please [report the bug there](https://github.com/hashicorp/vagrant/issues).
+
+        Before you submit, please check that you have the [latest release](https://github.com/darkn3rd/rogue/releases) and that the bug is [not already reported](https://github.com/darkn3rd/rogue/issues?q=is%3Aissue).
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What is the problem?
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "## Config"
+  - type: input
+    id: vagrant-version
+    attributes:
+      label: Vagrant version
+      description: The output of `vagrant --version`, and how you installed it, such as apt, dnf, Homebrew or the Windows MSI.
+      placeholder: Vagrant 2.4.9.ng2.1, apt
+    validations:
+      required: true
+  - type: input
+    id: host-system
+    attributes:
+      label: Host system
+      description: The operating system that runs Vagrant, its version and its processor.
+      placeholder: Ubuntu 24.04, amd64
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps To Reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: vagrantfile
+    attributes:
+      label: Vagrantfile
+      description: The smallest Vagrantfile that shows the bug. Remove passwords, tokens and email addresses. If the bug happens without one, write "none".
+      render: ruby
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Results
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Results
+      description: What happened instead?
+    validations:
+      required: true
+  - type: input
+    id: debug-gist
+    attributes:
+      label: Debug Gist URL
+      description: Optional. A link to a [gist](https://gist.github.com) with the full output of the command run with `--debug`. Remove passwords and tokens from it first.
+      placeholder: https://gist.github.com/...
+    validations:
+      required: false

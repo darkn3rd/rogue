@@ -4,7 +4,7 @@
 
 However, for those individuals who want a bit more guidance on the best way to contribute to the project, read on. This document will cover what we're looking for. By addressing all the points we're looking for, it raises the chances we can quickly merge or address your contributions.
 
-Before opening a new issue or pull request, we do appreciate if you take some time to search for [possible duplicates](https://github.com/hashicorp/vagrant/issues?q=sort%3Aupdated-desc), or similar discussions on [HashiCorp Discuss](https://discuss.hashicorp.com/c/vagrant/24). On GitHub, you can scope searches by labels to narrow things down.
+Before opening a new issue or pull request, we do appreciate if you take some time to search for [possible duplicates](https://github.com/darkn3rd/rogue/issues?q=sort%3Aupdated-desc), or similar discussions on [HashiCorp Discuss](https://discuss.hashicorp.com/c/vagrant/24). On GitHub, you can scope searches by labels to narrow things down.
 
 To ensure that the Vagrant community remains an open and safe space for everyone we also follow the [HashiCorp community guidelines](https://www.hashicorp.com/community-guidelines). When contributing to Vagrant, please respect these guidelines.
 
@@ -12,16 +12,33 @@ To ensure that the Vagrant community remains an open and safe space for everyone
 
 ### Reporting an Issue
 
-**Tip:** We have provided a [GitHub issue template](https://github.com/hashicorp/vagrant/blob/main/.github/ISSUE_TEMPLATE/bug-report.md). By respecting the proposed format and filling all the relevant sections, you'll strongly help the Vagrant collaborators to handle your request the best possible way.
+Report bugs with the [bug report form](https://github.com/darkn3rd/rogue/issues/new?template=bug-report.yml). It asks for everything needed to reproduce the bug. Only the debug gist is optional.
 
 ### Issue Lifecycle
 
-1. The issue is reported.
-2. The issue is verified and categorized by Vagrant collaborator(s). Categorization is done via GitHub tags for different dimensions (like issue type, affected components, pending actions, etc.)
-3. Unless it is critical, the issue is left for a period of time, giving outside contributors a chance to address the issue. Later, the issue may be assigned to a Vagrant collaborator and planned for a specific release [milestone](https://github.com/hashicorp/vagrant/milestones)
-4. The issue is addressed in a pull request or commit. The issue will be referenced in the commit message so that the code that fixes it is clearly linked.
-5. The issue is closed. Sometimes, valid issues will be closed to keep the issue tracker clean. The issue is still indexed and available for future viewers, or can be re-opened if necessary.
-6. The issue is locked. After about 30 days the issue will be locked. This is done to keep issue activity in open issues and encourge users to open a new issue if an old issue is being encountered again.
+This is the process of [hashicorp/vagrant](https://github.com/hashicorp/vagrant), with the same labels.
+
+1. The issue is reported. It gets the `waiting-intake` label, which means that nobody has reviewed it yet.
+2. The issue is reviewed. `waiting-intake` is replaced with:
+   * its type, such as `bug`, `enhancement`, `documentation` or `question`
+   * the parts of Vagrant that it affects, such as `core`, `installer`, `provider/virtualbox`, `provisioner/ansible`, `host/windows` or `guest/debian`
+   * what it needs next, if anything (see the table below)
+3. Unless it is critical, the issue is left open for a while, so that anyone can fix it. Later it may be planned for a [milestone](https://github.com/darkn3rd/rogue/milestones).
+4. The issue is fixed in a pull request that refers to it. An open issue with a pull request gets `has-pr`.
+5. The issue is closed. Valid issues are sometimes closed to keep the list short, and can be opened again if needed.
+6. The issue is locked about 30 days after it was closed. If the bug comes back, please open a new issue.
+
+| Label | Meaning |
+| --- | --- |
+| `needs info` | The report is missing information. |
+| `needs-debug-gist` | A gist with the debug output is needed. |
+| `needs-repro` | Nobody else has reproduced the bug yet. |
+| `needs-investigation` | The cause is not known yet. |
+| `waiting-reply` | The reporter was asked a question and has not answered yet. |
+| `confirmed` | The bug was reproduced. |
+| `regression` | It worked in an earlier version. |
+| `upstream` | The cause is in another project. |
+| `duplicate`, `wontfix` | Why the issue was closed. |
 
 ## Pull Requests
 

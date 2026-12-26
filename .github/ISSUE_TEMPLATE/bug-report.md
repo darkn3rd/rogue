@@ -1,12 +1,12 @@
 ---
 name: Bug Report
 about: Let us know about an unexpected error, a crash, or an incorrect behavior.
-labels: "waiting-intake"
+labels: "bug"
 ---
 
 <!--
-Please note that the Vagrant issue tracker is reserved for bug reports. For general usage questions, please use
-HashiCorp Discuss, https://discuss.hashicorp.com/c/vagrant/.
+This is rogue, an unofficial fork of Vagrant. HashiCorp does not support it, so please report its bugs here and not to
+HashiCorp. If you use HashiCorp's own Vagrant, please report the bug at https://github.com/hashicorp/vagrant/issues.
 
 When you submit a bug report, please provide the minimal configuration and required information necessary to reliably reproduce the issue. It
 should include a basic Vagrantfile.
@@ -41,7 +41,13 @@ What actually happened?
 
 <!--
 Use `vagrant -v` to collect the version information. If you are not running the latest version
-of Vagrant, please upgrade before submitting an issue.
+of rogue, please upgrade before submitting an issue: https://github.com/darkn3rd/rogue/releases
+-->
+
+#### Package
+
+<!--
+How you installed it, for example: apt, dnf, a .deb or .rpm file, Homebrew, or the Windows MSI.
 -->
 
 #### Host operating system

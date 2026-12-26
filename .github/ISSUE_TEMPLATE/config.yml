@@ -2,6 +2,6 @@
 # SPDX-License-Identifier: MIT
 
 contact_links:
-  - name: Ask a Question
-    url: https://discuss.hashicorp.com/c/vagrant
-    about: If you have a question or are looking for advice, please post on our Discuss forum.
+  - name: Vagrant documentation
+    url: https://developer.hashicorp.com/vagrant/docs
+    about: HashiCorp's documentation also applies to rogue, but HashiCorp does not support this fork.

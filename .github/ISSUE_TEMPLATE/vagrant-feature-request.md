@@ -1,8 +1,8 @@
 ---
-name: Vagrant Feature request
-about: Suggest an idea or enhancement for Vagrant
+name: Feature request
+about: Suggest an idea or enhancement for rogue, an unofficial fork of Vagrant
 title: 'Enhancement Request: Your description here'
-labels: ['enhancement', 'waiting-intake']
+labels: ['enhancement']
 assignees: ''
 
 ---
